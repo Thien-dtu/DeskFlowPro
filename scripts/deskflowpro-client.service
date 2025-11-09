@@ -1,0 +1,16 @@
+[Unit]
+Description=DeskFlowPro Client - Cross-platform KVM client
+After=network.target graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/deskflowpro-client
+WorkingDirectory=/etc/deskflowpro
+Restart=always
+RestartSec=5
+User=root
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/YOUR_USERNAME/.Xauthority"
+
+[Install]
+WantedBy=multi-user.target
